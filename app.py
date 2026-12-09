@@ -10,7 +10,11 @@ from flask import Flask, Response, jsonify, render_template, request
 from classifier import evaluate_reading
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "readings.db")
+DB_PATH = (
+    "/tmp/readings.db"
+    if os.environ.get("VERCEL")
+    else os.path.join(BASE_DIR, "readings.db")
+)
 
 app = Flask(__name__)
 
